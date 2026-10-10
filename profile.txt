@@ -1,0 +1,11 @@
+- 15+ years in software engineering and systems support. Based in Rolleston, Christchurch, but willing to relocate anywhere in New Zealand. NZ Permanent Resident. Open to on-site, hybrid or remote. Location is NOT a gap for any NZ role.
+- Gentrack (Mar 2022 - Apr 2026): engineer on utility billing and regulatory platform work for NZ/AU utilities (Genesis, Mercury). Worked in Gentrack's proprietary language (GenBasic), NOT Java. Requirements gathering, documentation, production support, Agile. Used BAU CI/CD pipelines (Jenkins/Git) but did not build them. Amazon Q is the AI tool he used. Surface-level Salesforce UI familiarity only. Do not call Gentrack SaaS.
+- Rakuten Trade (2017-2019): Python was the primary language, backend work that touched and extended Odoo (not Odoo module expertise). Very limited hands-on Java there. Mentored two juniors. Documented data models and integrations.
+- Standard Chartered and OCBC: application-level production support in banking (Oracle CRM at Standard Chartered). Not infrastructure support.
+- IBM Philippines: front-end work on IBM Product Configurator (Java, JSF, Dojo, JavaScript). No EJB. NCR: Java point-of-sale modernisation. Java is a strong foundation but not recent daily use.
+- SOAP and REST web services throughout his career.
+- Tools: PostgreSQL, Oracle, AWS, Docker, Git, Jenkins, Power BI, Tableau, Python, Java.
+- Education: Master of IT (EIT, Auckland, 2020-2021), BSc Information and Computer Science (University of Cebu).
+- Personal projects (self-directed, NOT production): SkyGuyver (voice AI assistant platform: React, TypeScript, Supabase, n8n, LLM APIs), portfolio site lynardsalingujay.com (TypeScript, React, Next.js, Vercel), Shellingford (native iOS app in Swift). Only cite these when the role is explicitly frontend, full-stack, modern web or AI. Always state they are personal-project scale.
+- Currently learning Java Spring and Angular. Not production experience. Only mention as "currently learning" if the role asks for them.
+- Known weak spots: no Kubernetes, Terraform, C#/.NET, or recent production Java. High-availability system design is something he is still strengthening.

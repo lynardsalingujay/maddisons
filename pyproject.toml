@@ -1,0 +1,11 @@
+[project]
+name = "job-note-py"
+version = "0.1.0"
+description = "Check a job ad against my background, then save an Obsidian note"
+requires-python = ">=3.10"
+dependencies = [
+    "flask",
+    "openai",
+    "python-docx>=1.2.0",
+    "python-dotenv",
+]

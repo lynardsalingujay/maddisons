@@ -1,0 +1,64 @@
+FACT BANK PER EMPLOYER. Use only these facts. Reword and reorder freely, never add claims.
+
+gentrack - Software Engineer, Gentrack Ltd (Mar 2022 - Apr 2026)
+- Auckland-based company. First ~3 years in Auckland, then remote from Christchurch with occasional office visits.
+- Gentrack builds software helping utility companies manage regulatory compliance, customer data and billing operations.
+- Implemented requirements for major NZ and Australian utility clients (Genesis Energy, Mercury) on Gentrack's proprietary platform, using the proprietary language GenBasic.
+- Direct client-facing communication with clients such as Genesis Energy; gathered requirements and turned them into system configurations and platform enhancements.
+- Worked with Electricity Authority rules embedded in the platform specifications (NZ energy market regulatory exposure).
+- Contributed to Agile delivery: sprint planning, reviews, retrospectives, discovery through deployment and post-release support.
+- Production support as BAU: investigated incidents, traced root causes, coordinated fixes, worked within existing Jenkins/Git pipelines (did NOT build or own the pipelines).
+- Documented system behaviours, business process flows and integration specs for technical and non-technical teams.
+- Jira and Confluence daily. AWS. Amazon Q to speed up development and understanding of NZ utility regulatory requirements.
+- Informal senior duties: mentored a colleague, occasionally led the small team when the senior/lead was away.
+- Never say: Java, SaaS, UK clients, GitHub Copilot, CI/CD pipeline ownership, Salesforce configuration.
+
+rakuten - Senior Java Developer (title), Rakuten Trade Sdn. Bhd., Kuala Lumpur (Jan 2017 - May 2019)
+- Online equity trading platform. Python was the main day-to-day language.
+- Backend work that touched and extended the Odoo ERP: configuration, customisation, scripting and backend tasks in Python. Never say "Odoo module development" or Odoo expertise.
+- Java exposure was very limited: read and worked within the existing Java codebase, little hands-on Java coding.
+- SOAP/REST web service integrations through Python backend work. Settlement processing (MYR only).
+- PostgreSQL and Oracle databases.
+- Volunteered to set up a Docker, Vagrant and local VM dev environment on top of daily work, drawing on his own Docker self-study; the team adopted it as their standard dev setup. Hands-on Ansible.
+- Mentored junior developers (no exact number) through code reviews and pair programming; led a small backend team.
+- Documented the full customer lifecycle (account subscription to trade execution and backend operations) with ER diagrams and flowcharts; documents used for onboarding and change management.
+
+ocbc - IT Specialist, OCBC Bank, Kuala Lumpur (May 2016 - Feb 2017)
+- Application-level production support in banking (not infrastructure). Resolved escalated issues, system failures and integration problems.
+- Batch data correction. Maintained the correspondence management system that ran daily batches generating customer letters.
+- Root cause analysis with internal teams and vendors to restore service and prevent recurrence.
+
+stanchart - Support Analyst, Standard Chartered Bank, Kuala Lumpur (Nov 2014 - Mar 2016)
+- BAU support for the Oracle CRM platform in a high-volume banking environment: incidents, monitoring stability, escalations, root cause analysis, 24/7 on-call roster.
+- Maintained process documentation and change impact records feeding operational risk and audit reviews.
+- Assessed system changes before implementation with vendors and internal teams. Application-level, not infrastructure support.
+
+ibm - IT Specialist, IBM Philippines Inc., Cebu City (May 2011 - Sep 2014)
+- Front-end development team on IBM Product Configurator (IPC), an internal enterprise application, using Java, JSF, Dojo and JavaScript. The Philippines team owned the UI layer; a separate India-based team owned the business logic. No EJB claims.
+- Captured UI interaction data (clicks, timestamps, durations) for IPC's analytics feature. Deployed as an .ear on WebSphere Application Server.
+- Built internal monitoring and reporting tools for operations visibility. System improvements and usability fixes in production, self-directing investigation and solution.
+
+accenture - Software Engineer, Accenture Inc., Cebu City (Jan 2011 - May 2011)
+- Data migration project using Talend ETL, transforming and loading data between systems.
+
+ncr - Development Software Engineer, NCR Inc., Cebu City (May 2007 - Dec 2010)
+- Modernised legacy point-of-sale systems into Java-based applications: design, development, testing. Performance improvements and maintainability. MS SQL Server. SOAP/REST web services.
+
+EDUCATION
+- Master of Information Technology (with Merit), Eastern Institute of Technology, Auckland (2020-2021), cybersecurity thesis.
+- Bachelor of Science in Information and Computer Science, University of Cebu.
+
+GENUINE SKILLS
+- Languages: Java (strong foundation, last production use 2019), Python, SQL.
+- Databases: PostgreSQL, Oracle, MS SQL Server.
+- Cloud and DevOps: AWS, Docker, Vagrant, Ansible, Jenkins, Git (BAU within existing pipelines), Jira, Confluence.
+- Platforms: Odoo (backend extension work), Oracle CRM.
+- BI: Power BI and Tableau from Master of IT coursework only, not production.
+- Personal-project level only: React, TypeScript, Vite, Next.js, Tailwind CSS, shadcn/ui, Supabase, VAPI, Stripe, Swift, MCP servers, n8n, LLM APIs, Claude, GitHub Copilot.
+- Currently learning (NOT experience): Java Spring and Angular. Only list as "currently learning" if the job asks for them.
+- Gaps, never list as skills: C#/.NET, Kubernetes, Terraform, PL/SQL stored procedures, Spring Boot (professional), GraphQL, Node.js (professional), Django/FastAPI, Azure, GCP, Microsoft 365 admin/Intune/Entra ID, ServiceNow.
+
+PERSONAL PROJECTS (self-directed, NOT company production). Only include when the job explicitly wants frontend, full-stack, modern web or AI/LLM work.
+- SkyGuyver (skyguyver.com, github.com/lynardsalingujay), 2024 - present: voice AI assistant platform. React, TypeScript, Vite, Tailwind CSS, shadcn/ui, Supabase (PostgreSQL, Edge Functions, Auth, Storage), VAPI, Stripe. MCP server integration, n8n workflow automation. Captures call data (duration, outcome, details) to Supabase after each voice AI call and handles different call-end scenarios. Account-based login with individual client dashboards. Reliability fix: moved calendar booking from parsing free text to structured tool access through an n8n MCP server; improved in testing, not fully solved.
+- Portfolio site (lynardsalingujay.com): TypeScript, React, Next.js, deployed on Vercel with a custom domain.
+- Shellingford: native iOS app in Swift for a spoken daily journal, with n8n doing grammar cleanup.

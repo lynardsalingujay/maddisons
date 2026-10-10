@@ -9,7 +9,9 @@ gentrack - Software Engineer, Gentrack Ltd (Mar 2022 - Apr 2026)
 - Contributed to Agile delivery: sprint planning, reviews, retrospectives, discovery through deployment and post-release support.
 - Production support as BAU: investigated incidents, traced root causes, coordinated fixes, worked within existing Jenkins/Git pipelines (did NOT build or own the pipelines).
 - Documented system behaviours, business process flows and integration specs for technical and non-technical teams.
-- Jira and Confluence daily. AWS. Amazon Q to speed up development and understanding of NZ utility regulatory requirements.
+- The platform handled high-volume transaction processing: customer information, payments, events and APIs. He implemented requirements and maintained work on it (not the architect of the processing design). Do not claim device or smart meter integration, and do not invent volumes or numbers.
+- Used and maintained RESTful APIs (maintaining, not owning or designing them) and tested them with Postman. Platform hosted on AWS; familiar with EC2, S3 and basic AWS features (basic level).
+- Jira and Confluence daily. Amazon Q to speed up development and understanding of NZ utility regulatory requirements.
 - Informal senior duties: mentored a colleague, occasionally led the small team when the senior/lead was away.
 - Never say: Java, SaaS, UK clients, GitHub Copilot, CI/CD pipeline ownership, Salesforce configuration.
 
@@ -51,8 +53,9 @@ EDUCATION
 GENUINE SKILLS
 - Languages: Java (strong foundation, last production use 2019), Python, SQL.
 - Databases: PostgreSQL, Oracle, MS SQL Server.
-- Cloud and DevOps: AWS, Docker, Vagrant, Ansible, Jenkins, Git (BAU within existing pipelines), Jira, Confluence.
+- Cloud and DevOps: AWS (basic: EC2, S3), Docker, Vagrant, Ansible, Jenkins, Git (BAU within existing pipelines), Jira, Confluence.
 - Platforms: Odoo (backend extension work), Oracle CRM.
+- APIs and testing: RESTful APIs (used and maintained, not owned or designed), Postman, SOAP.
 - BI: Power BI and Tableau from Master of IT coursework only, not production.
 - Personal-project level only: React, TypeScript, Vite, Next.js, Tailwind CSS, shadcn/ui, Supabase, VAPI, Stripe, Swift, MCP servers, n8n, LLM APIs, Claude, GitHub Copilot.
 - Currently learning (NOT experience): Java Spring and Angular. Only list as "currently learning" if the job asks for them.

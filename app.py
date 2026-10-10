@@ -110,6 +110,7 @@ role: {check.get("role", "")}
 status: {DEFAULT_STATUS}
 applied: 
 status-date:
+closing-date:
 location: {details.get("location", "")}
 salary: {details.get("salary", "")}
 work-type: {details.get("work_type", "")}

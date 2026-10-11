@@ -4,6 +4,7 @@ import os
 import re
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from urllib.parse import parse_qs, urlencode, urlparse, urlunparse
 
 from dotenv import load_dotenv
 from flask import Flask, jsonify, render_template_string, request
@@ -30,7 +31,38 @@ app = Flask(__name__)
 # ---------- helpers ----------
 
 def clean_url(url: str) -> str:
-    return url.strip().split("?")[0].split("#")[0]
+    """Strip tracking junk but keep whatever is needed to open the actual job."""
+    url = url.strip()
+    if not url:
+        return ""
+    p = urlparse(url)
+    host = p.netloc.lower()
+    qs = parse_qs(p.query)
+
+    if "linkedin.com" in host:
+        # search-results links keep the job id in ?currentJobId=..., so rebuild the direct job link
+        job_id = (qs.get("currentJobId") or [None])[0]
+        if not job_id:
+            m = re.search(r"/jobs/view/(?:[^/?]*-)?(\d+)", p.path)
+            job_id = m.group(1) if m else None
+        return f"https://www.linkedin.com/jobs/view/{job_id}/" if job_id else url
+
+    if "seek.co" in host:  # Seek puts the job id in the path, so the query string is all tracking
+        return urlunparse((p.scheme, p.netloc, p.path, "", "", ""))
+
+    # any other site: only drop well-known tracking params (some sites need ?id=... to open the job)
+    junk = {"fbclid", "gclid", "ref", "refid", "trackingid"}
+    keep = {k: v for k, v in qs.items() if not k.lower().startswith("utm_") and k.lower() not in junk}
+    return urlunparse((p.scheme, p.netloc, p.path, "", urlencode(keep, doseq=True), ""))
+
+
+def source_name(url: str) -> str:
+    host = urlparse(url.strip()).netloc.lower()
+    if "linkedin.com" in host:
+        return "LinkedIn"
+    if "seek.co" in host:
+        return "Seek"
+    return host.removeprefix("www.") or "Other"
 
 
 def safe_name(text: str) -> str:
@@ -108,13 +140,13 @@ def build_note(description: str, url: str, check: dict, details: dict) -> tuple[
 company: {check.get("company", "")}
 role: {check.get("role", "")}
 status: {DEFAULT_STATUS}
-applied: 
+applied:
 status-date:
 closing-date:
 location: {details.get("location", "")}
 salary: {details.get("salary", "")}
 work-type: {details.get("work_type", "")}
-source: Seek
+source: {source_name(url)}
 url: {clean_url(url)}
 contact:
 follow-up:
@@ -321,8 +353,8 @@ PAGE = """
 </style>
 
 <h2>Maddisons</h2>
-<label>Seek link (optional, saved in the note)</label>
-<input id="url" placeholder="https://nz.seek.com/job/...">
+<label>Job link (optional, Seek or LinkedIn, saved in the note)</label>
+<input id="url" placeholder="https://nz.seek.com/job/... or https://www.linkedin.com/jobs/...">
 <label>Job description</label>
 <textarea id="desc" placeholder="Paste the full job description. Ctrl+Enter to check."></textarea>
 <button id="checkBtn">Check fit</button><button id="clearBtn" type="button">Clear</button><span id="status"></span>

@@ -2,15 +2,15 @@ FACT BANK PER EMPLOYER. Use only these facts. Reword and reorder freely, never a
 
 gentrack - Software Engineer, Gentrack Ltd (Mar 2022 - Apr 2026)
 - Auckland-based company. First ~3 years in Auckland, then remote from Christchurch with occasional office visits.
-- Gentrack builds software helping utility companies manage regulatory compliance, customer data and billing operations.
-- Implemented requirements for major NZ and Australian utility clients (Genesis Energy, Mercury) on Gentrack's proprietary platform, using the proprietary language GenBasic.
-- Direct client-facing communication with clients such as Genesis Energy; gathered requirements and turned them into system configurations and platform enhancements.
+- Gentrack builds proprietary utility billing software helping utility companies manage regulatory compliance, customer data and billing operations.
+- Customised Gentrack's proprietary utility billing platform for major NZ and Australian utility clients (Genesis Energy, Mercury), using GenBasic to implement client requirements through system configurations and platform enhancements.
+- Worked directly with clients such as Genesis Energy during requirements gathering and delivery of platform changes.
 - Worked with Electricity Authority rules embedded in the platform specifications (NZ energy market regulatory exposure).
 - Contributed to Agile delivery: sprint planning, reviews, retrospectives, discovery through deployment and post-release support.
 - Production support as BAU: investigated incidents, traced root causes, coordinated fixes, worked within existing Jenkins/Git pipelines (did NOT build or own the pipelines).
 - Documented system behaviours, business process flows and integration specs for technical and non-technical teams.
 - The platform handled high-volume transaction processing: customer information, payments, events and APIs. He implemented requirements and maintained work on it (not the architect of the processing design). Do not claim device or smart meter integration, and do not invent volumes or numbers.
-- Used and maintained RESTful APIs (maintaining, not owning or designing them) and tested them with Postman. Platform hosted on AWS; familiar with EC2, S3 and basic AWS features (basic level).
+- Designed and built some RESTful APIs himself and maintained others, and tested them with Postman. One of the APIs he designed and built dealt with event data for utility customers. Do not say he owned or architected the whole API platform, and do not invent API names, endpoints, volumes or numbers. Platform hosted on AWS; familiar with EC2, S3 and basic AWS features (basic level).
 - Jira and Confluence daily. Amazon Q to speed up development and understanding of NZ utility regulatory requirements.
 - Informal senior duties: mentored a colleague, occasionally led the small team when the senior/lead was away.
 - Never say: Java, SaaS, UK clients, GitHub Copilot, CI/CD pipeline ownership, Salesforce configuration.
@@ -21,7 +21,7 @@ rakuten - Senior Java Developer (title), Rakuten Trade Sdn. Bhd., Kuala Lumpur (
 - Java exposure was very limited: read and worked within the existing Java codebase, little hands-on Java coding.
 - SOAP/REST web service integrations through Python backend work. Settlement processing (MYR only).
 - PostgreSQL and Oracle databases.
-- Volunteered to set up a Docker, Vagrant and local VM dev environment on top of daily work, drawing on his own Docker self-study; the team adopted it as their standard dev setup. Hands-on Ansible.
+- Created Ansible playbooks and Dockerfiles to deploy application code to the development environment at Rakuten. Also volunteered to set up a Docker, Vagrant and local VM dev environment on top of daily work, drawing on his own Docker self-study; the team adopted it as their standard dev setup.
 - Mentored junior developers (no exact number) through code reviews and pair programming; led a small backend team.
 - Documented the full customer lifecycle (account subscription to trade execution and backend operations) with ER diagrams and flowcharts; documents used for onboarding and change management.
 
@@ -44,18 +44,20 @@ accenture - Software Engineer, Accenture Inc., Cebu City (Jan 2011 - May 2011)
 - Data migration project using Talend ETL, transforming and loading data between systems.
 
 ncr - Development Software Engineer, NCR Inc., Cebu City (May 2007 - Dec 2010)
-- Modernised legacy point-of-sale systems into Java-based applications: design, development, testing. Performance improvements and maintainability. MS SQL Server. SOAP/REST web services.
+- Modernised legacy point-of-sale systems into Java-based applications: design, development, testing. MS SQL Server. SOAP/REST web services.
+- Customers were European (EMEA) retail businesses, with Aldi as a client.
+- Performance improvements came mainly from configuration and parameter changes (tuning how the system ran), not from redesigning the architecture. Do not invent figures or say the system was cloud-based. This work was 2007-2010, so it is domain background (point-of-sale, retail transactions), not recent experience.
 
 EDUCATION
 - Master of Information Technology (with Merit), Eastern Institute of Technology, Auckland (2020-2021), cybersecurity thesis.
-- Bachelor of Science in Information and Computer Science, University of Cebu.
+- Bachelor of Science in Computer Science, major in Information Technology, University of Cebu.
 
 GENUINE SKILLS
 - Languages: Java (strong foundation, last production use 2019), Python, SQL.
 - Databases: PostgreSQL, Oracle, MS SQL Server.
 - Cloud and DevOps: AWS (basic: EC2, S3), Docker, Vagrant, Ansible, Jenkins, Git (BAU within existing pipelines), Jira, Confluence.
 - Platforms: Odoo (backend extension work), Oracle CRM.
-- APIs and testing: RESTful APIs (used and maintained, not owned or designed), Postman, SOAP.
+- APIs and testing: RESTful APIs (designed and built some, maintained others), Postman, SOAP.
 - BI: Power BI and Tableau from Master of IT coursework only, not production.
 - Personal-project level only: React, TypeScript, Vite, Next.js, Tailwind CSS, shadcn/ui, Supabase, VAPI, Stripe, Swift, MCP servers, n8n, LLM APIs, Claude, GitHub Copilot.
 - Currently learning (NOT experience): Java Spring and Angular. Only list as "currently learning" if the job asks for them.

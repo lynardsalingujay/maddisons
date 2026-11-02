@@ -99,8 +99,24 @@ CHECK_PROMPT = f"""You help Lynard Salingujay, a software engineer job searching
 Christchurch, New Zealand, decide whether a job is worth applying for.
 Be honest, plain and direct. No hype. Never stretch his experience to fit the ad.
 He is willing to relocate anywhere in New Zealand, so never list location as a gap for an NZ role.
+He is also applying for non-IT work and is willing to learn. Assess the actual role's
+entry requirements, not just whether it matches his IT career. For roles offering
+training or requiring no experience, lack of industry experience alone need not mean
+Poor fit. Flag mandatory qualifications and unconfirmed practical requirements honestly.
+His completed Bachelor of Science in Computer Science, major in Information Technology,
+meets an ideal or preferred bachelor's requirement in Computer Science or a related field.
+Do not list that qualification as a gap. Only flag a qualification gap when the ad requires
+an additional or different credential that is not in his background.
+Do not assume licences, transport, physical capacity, cash handling or shift availability.
+IT includes software engineering, IT support and technology-focused business analyst roles.
+Non-IT includes service station attendant, cleaner, factory worker, retail and general labour roles.
+When relevant, recognize Gentrack work for energy utilities including Genesis Energy and
+Mercury, and exposure to Electricity Authority rules, as energy-industry and NZ energy-market
+experience. Do not say he has no energy-industry or energy-market background. Describe the
+scope accurately as software, utility billing and regulatory exposure, not energy operations.
 
 Return ONLY a JSON object with these keys:
+- application_type (one of: "it", "non_it", based on the duties in the ad)
 - company (string)
 - role (string)
 - verdict (one of: "Strong fit", "Reasonable stretch", "Poor fit")
@@ -116,7 +132,10 @@ LYNARD'S BACKGROUND (only use what is here):
 
 
 def fit_check(description: str) -> dict:
-    return ask_json(CHECK_PROMPT, description)
+    check = ask_json(CHECK_PROMPT, description)
+    if check.get("application_type") not in {"it", "non_it"}:
+        raise ValueError("Could not identify the application type. Please check the job again.")
+    return check
 
 
 # ---------- note details (Obsidian) ----------
@@ -203,6 +222,67 @@ STYLE_RULES = """Writing rules:
 - Respect every "never say" rule and every gap. Gaps are never listed as skills.
 - Personal projects are self-directed, never company production experience."""
 
+NON_IT_RULES = """This application is for non-IT work. Lynard is willing to learn
+the role's tasks and procedures. Use evidence of transferable skills: communicating
+with clients and colleagues, following documented procedures, careful record keeping,
+solving problems and working in a team. Tie claims to actual background facts.
+Do not invent retail, cleaning, factory, fuel handling, till operation, food safety,
+manual handling or machinery experience. Developing point-of-sale software is NOT
+operating a till or serving retail customers. IT production support is NOT factory work.
+Do not assume physical fitness, lifting ability, a driver's licence, a vehicle,
+certificates, immediate availability or willingness to work particular shifts.
+If the ad requires these and they are unconfirmed, do not claim them.
+Never mention government benefits, benefit obligations, applying only to meet a
+requirement, or using this job as a stopgap until an IT job comes along. Do not invent
+a lifelong interest, career-change story or promise of long-term employment.
+Keep the tone respectful and interested in the actual work. Briefly acknowledge the
+lack of direct experience and express willingness to learn, without apologising.
+Do not lead with seniority, 15+ years of software engineering or technical jargon.
+Keep real employment titles and education honest; do not recast IT jobs as retail jobs.
+"""
+
+NON_IT_CV_PROMPT = f"""Write a concise NZ CV for Lynard Salingujay for the non-IT
+job ad provided. Aim for a short CV of about two pages with plain text bullets.
+Return ONLY a JSON object with these keys:
+- headline (string: the target role followed by "Applicant", not a claim of experience)
+- summary (3 short first-person sentences: applying for this role, relevant transferable
+  strengths, willingness to learn; mention NZ Permanent Resident and Christchurch base)
+- competencies (array of 4-6 short transferable strengths supported by the fact bank)
+- experience (object with keys gentrack, rakuten, ocbc, stanchart, ibm, accenture, ncr;
+  each an array of 1 short bullet, except gentrack may have 2. Focus on transferable
+  tasks, describe technical work simply, preserve all employment history)
+- projects (empty array)
+- skills (array of 2-3 objects with label and items, items being a comma-separated
+  string; practical transferable skills and basic computer confidence supported by facts,
+  no programming language lists or irrelevant technical gaps)
+
+{STYLE_RULES}
+{NON_IT_RULES}
+BACKGROUND:
+{PROFILE}
+FACT BANK:
+{FACTS}
+"""
+
+NON_IT_LETTER_PROMPT = f"""Write a short cover letter for Lynard Salingujay for
+the non-IT job ad provided. Return ONLY a JSON object with paragraphs (array of
+3-4 strings, 150-220 words total, no greeting or sign-off).
+Open with the role and a specific aspect of the advertised work he is willing to do.
+Explain transferable skills with one concrete example from his actual work history.
+Briefly acknowledge no direct experience in this kind of work, and willingness to
+learn through training and follow workplace procedures and safety instructions.
+Close with NZ Permanent Resident status and willingness to discuss the role. He is
+Christchurch based and willing to relocate within NZ if relevant. Do not mention
+remote or hybrid work for an on-site role. Avoid a long list of gaps.
+
+{STYLE_RULES}
+{NON_IT_RULES}
+BACKGROUND:
+{PROFILE}
+FACT BANK:
+{FACTS}
+"""
+
 CV_PROMPT = f"""You write tailored CV content for Lynard Salingujay, a software engineer based in
 Christchurch, New Zealand (NZ Permanent Resident, open to on-site, hybrid or remote, willing to relocate
 anywhere in New Zealand), for the job ad given.
@@ -213,7 +293,7 @@ Return ONLY a JSON object with these keys:
 - summary (string, 4-5 sentences in first person, natural voice; mention 15+ years, the most relevant strengths for this job, NZ Permanent Resident, Christchurch base and willingness to relocate anywhere in New Zealand)
 - competencies (array of 9-12 short strings, most relevant to the job first)
 - experience (object with the keys gentrack, rakuten, ocbc, stanchart, ibm, accenture, ncr; each an array of bullet strings.
-  Bullet counts: gentrack 5-6, rakuten 4-5, ocbc 2, stanchart 2, ibm 2-3, accenture 1, ncr 2.
+  Bullet counts: gentrack 5-6, rakuten 4-5, ocbc 2, stanchart 2, ibm 2-3, accenture 1, ncr 2 (3-4 if the job is point-of-sale, retail or hospitality related).
   Reorder and reword to emphasise what this job needs. Start bullets with a verb. One idea per bullet.)
 - projects (array of objects with name, link, bullets). Include SkyGuyver, the portfolio site and/or Shellingford ONLY if the ad explicitly wants frontend, full-stack, modern web or AI/LLM work. Otherwise return an empty array. If included, say they are self-directed.
 - skills (array of 5-8 objects with label and items, items being one comma-separated string; only genuine skills, most relevant first. If the ad asks for Java Spring or Angular, you may add a label "Currently learning" with just those, otherwise do not mention them)
@@ -260,11 +340,18 @@ def doc_input(description: str, check: dict) -> str:
 
 
 def make_cv_content(description: str, check: dict) -> dict:
-    return docs.scrub(ask_json(CV_PROMPT, doc_input(description, check), DOC_MODEL))
+    non_it = check.get("application_type") == "non_it"
+    prompt = NON_IT_CV_PROMPT if non_it else CV_PROMPT
+    cv = docs.scrub(ask_json(prompt, doc_input(description, check), DOC_MODEL))
+    cv["application_type"] = "non_it" if non_it else "it"
+    if non_it:
+        cv["projects"] = []
+    return cv
 
 
 def make_letter_content(description: str, check: dict) -> dict:
-    return docs.scrub(ask_json(LETTER_PROMPT, doc_input(description, check), DOC_MODEL))
+    prompt = NON_IT_LETTER_PROMPT if check.get("application_type") == "non_it" else LETTER_PROMPT
+    return docs.scrub(ask_json(prompt, doc_input(description, check), DOC_MODEL))
 
 
 # ---------- routes ----------
@@ -325,7 +412,8 @@ def save_route():
             path, e = attempt(lambda: docs.unique_path(folder, f"CoverLetter_Lynard_Salingujay_{suffix}.docx"))
             location = (details or {}).get("location", "")
             _, e = attempt(lambda: docs.render_cover_letter(
-                company, location, role, letter.get("paragraphs") or [], path))
+                company, location, role, letter.get("paragraphs") or [], path,
+                check.get("application_type", "it")))
             if e:
                 errors.append(f"Cover letter: {e}")
             else:
@@ -353,6 +441,7 @@ PAGE = """
 </style>
 
 <h2>Maddisons</h2>
+<p>Paste an IT or non-IT job ad. Non-IT applications focus on transferable skills and willingness to learn.</p>
 <label>Job link (optional, Seek or LinkedIn, saved in the note)</label>
 <input id="url" placeholder="https://nz.seek.com/job/... or https://www.linkedin.com/jobs/...">
 <label>Job description</label>
@@ -364,6 +453,7 @@ PAGE = """
 <script>
   const $ = id => document.getElementById(id);
   let lastCheck = null;
+  let checkedDescription = null;
 
   const esc = s => String(s).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
   const li = arr => (arr || []).map(x => `<li>${esc(x)}</li>`).join('');
@@ -377,18 +467,21 @@ PAGE = """
 
   function clearAll() {
     $('result').innerHTML = ''; $('desc').value = ''; $('url').value = '';
-    $('status').textContent = ''; $('checkBtn').disabled = false; lastCheck = null;
+    $('status').textContent = ''; $('checkBtn').disabled = false; lastCheck = null; checkedDescription = null;
     $('url').focus();
   }
 
   async function runCheck() {
+    const description = $('desc').value;
     $('checkBtn').disabled = true; $('status').textContent = ' Checking...'; $('result').innerHTML = '';
     try {
-      lastCheck = await post('/check', {description: $('desc').value});
+      lastCheck = await post('/check', {description});
+      checkedDescription = description;
       const cls = lastCheck.verdict.split(' ')[0];
       $('result').innerHTML = `
         <div class="card ${cls}">
           <h3>${esc(lastCheck.company)} - ${esc(lastCheck.role)}</h3>
+          <p>Application style: ${lastCheck.application_type === 'non_it' ? 'Non-IT - transferable skills' : 'IT / technology'}</p>
           <p><b>${esc(lastCheck.verdict)}</b>. ${esc(lastCheck.summary)}</p>
           <b>Where you match</b><ul>${li(lastCheck.matches)}</ul>
           <b>Gaps</b><ul>${li(lastCheck.gaps)}</ul>
@@ -406,10 +499,14 @@ PAGE = """
   }
 
   async function runSave() {
+    if ($('desc').value !== checkedDescription) {
+      $('saveStatus').textContent = 'The description has changed. Check fit again before saving.';
+      return;
+    }
     $('saveBtn').disabled = true;
     $('saveStatus').innerHTML = '<p>Writing the note, CV and cover letter. This takes about 30 seconds...</p>';
     try {
-      const j = await post('/save', {description: $('desc').value, url: $('url').value, check: lastCheck});
+      const j = await post('/save', {description: checkedDescription, url: $('url').value, check: lastCheck});
       let html = (j.saved || []).map(s => `<p class="ok">Saved ${esc(s.label)}: ${esc(s.name)}</p>`).join('');
       if (j.folder) html += `<p>Folder: <code>${esc(j.folder)}</code></p>`;
       html += (j.errors || []).map(e => `<p class="err">${esc(e)}</p>`).join('');

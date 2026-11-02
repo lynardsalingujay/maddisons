@@ -1,0 +1,100 @@
+"""Offline checks: no API requests and all generated files stay in temporary folders."""
+import os
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+from docx import Document
+
+with patch.dict(os.environ, {
+    "OPENAI_API_KEY": "offline-test-key",
+    "OBSIDIAN_FOLDER": "/tmp/maddisons-test-unused",
+    "APPLICATIONS_FOLDER": "/tmp/maddisons-test-unused",
+}):
+    import app
+
+
+class ApplicationTests(unittest.TestCase):
+    def test_fit_check_prompt_recognizes_gentrack_energy_experience(self):
+        self.assertIn("Energy-industry software experience", app.CHECK_PROMPT)
+        self.assertIn("Electricity Authority rules", app.CHECK_PROMPT)
+        self.assertIn("Do not say he has no energy-industry or energy-market background", app.CHECK_PROMPT)
+
+    def test_fit_check_prompt_recognizes_computer_science_degree_as_related(self):
+        degree = "Bachelor of Science in Computer Science, major in Information Technology"
+        self.assertIn(degree, app.PROFILE)
+        self.assertIn(degree, app.FACTS)
+        self.assertIn(degree, app.CHECK_PROMPT)
+        self.assertIn("Do not list that qualification as a gap", app.CHECK_PROMPT)
+
+    def test_both_application_styles_save_documents(self):
+        for kind, role in (("non_it", "Service Station Attendant"), ("it", "Software Engineer")):
+            with self.subTest(kind=kind), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                check = {"company": "Example", "role": role, "application_type": kind,
+                         "verdict": "Reasonable stretch", "matches": [], "gaps": []}
+                prompts = []
+
+                def fake_json(system, user, model=app.MODEL):
+                    prompts.append(system)
+                    if system == app.CHECK_PROMPT:
+                        return check.copy()
+                    if system == app.NOTE_PROMPT:
+                        return {"location": "Christchurch", "company_and_role": []}
+                    if system in (app.LETTER_PROMPT, app.NON_IT_LETTER_PROMPT):
+                        return {"paragraphs": ["I am willing to learn."]}
+                    return {"headline": role + " Applicant", "summary": "My background.",
+                            "competencies": ["Teamwork"],
+                            "experience": {key: ["Worked with colleagues."] for key, *_ in app.docs.JOBS},
+                            "projects": [{"name": "Example project", "bullets": []}],
+                            "skills": [{"label": "Communication", "items": "Documentation"}]}
+
+                with patch.object(app, "ask_json", side_effect=fake_json), \
+                     patch.object(app, "OBSIDIAN_FOLDER", root / "notes"), \
+                     patch.object(app, "APPLICATIONS_FOLDER", root / "applications"):
+                    client = app.app.test_client()
+                    assessed = client.post("/check", json={"description": role}).get_json()
+                    self.assertEqual(assessed["application_type"], kind)
+                    response = client.post("/save", json={"description": role, "check": assessed})
+                    self.assertEqual(response.status_code, 200)
+                    self.assertEqual(response.get_json()["errors"], [])
+                    self.assertEqual(len(response.get_json()["saved"]), 3)
+                    # Saving twice must preserve the first documents and note.
+                    client.post("/save", json={"description": role, "check": assessed})
+
+                self.assertEqual(len(list(root.rglob("*.docx"))), 4)
+                self.assertEqual(len(list(root.rglob("*.md"))), 2)
+                cv_path = next(root.rglob("CV_*.docx"))
+                cv_text = "\n".join(p.text for p in Document(cv_path).paragraphs)
+                self.assertIn(
+                    "Bachelor of Science in Computer Science, major in Information Technology  -  "
+                    "University of Cebu, Philippines",
+                    cv_text,
+                )
+                letter_path = next(root.rglob("CoverLetter_*.docx"))
+                letter_text = "\n".join(p.text for p in Document(letter_path).paragraphs)
+                self.assertIn("Software Engineer  -  Gentrack Ltd", cv_text)
+                if kind == "non_it":
+                    self.assertIn(app.NON_IT_CV_PROMPT, prompts)
+                    self.assertIn(app.NON_IT_LETTER_PROMPT, prompts)
+                    self.assertIn("ADDITIONAL SKILLS", cv_text)
+                    self.assertNotIn("Example project", cv_text)
+                    self.assertNotIn("Gentrack builds", cv_text)
+                    self.assertNotIn("github.com", cv_text + letter_text)
+                else:
+                    self.assertIn(app.CV_PROMPT, prompts)
+                    self.assertIn(app.LETTER_PROMPT, prompts)
+                    self.assertIn("TECHNICAL SKILLS", cv_text)
+                    self.assertIn("Example project", cv_text)
+                    self.assertIn("github.com", cv_text + letter_text)
+
+    def test_missing_application_type_requires_new_check(self):
+        with patch.object(app, "ask_json", return_value={"role": "Cleaner"}):
+            response = app.app.test_client().post("/check", json={"description": "Cleaner"})
+        self.assertEqual(response.status_code, 500)
+        self.assertIn("check the job again", response.get_json()["error"])
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -35,7 +35,8 @@ JOBS = [
     ("accenture", "Software Engineer", "Accenture Inc.",
      "Cebu City, Philippines", "January 2011 - May 2011", ""),
     ("ncr", "Development Software Engineer", "NCR Inc.",
-     "Cebu City, Philippines", "May 2007 - December 2010", ""),
+     "Cebu City, Philippines", "May 2007 - December 2010",
+     "Point-of-sale software for European (EMEA) retail customers, including Aldi."),
 ]
 
 RELOCATION_NOTE = (
@@ -154,9 +155,11 @@ def add_label_line(doc, label, text):
 
 def render_cv(cv: dict, path: Path) -> None:
     doc = new_doc()
+    non_it = cv.get("application_type") == "non_it"
     add_text(doc, NAME, bold=True, size=18, after=0)
     add_text(doc, cv.get("headline", ""), size=11, after=2)
-    add_text(doc, CONTACT, size=9, after=4)
+    contact = CONTACT.split(" | github.com", 1)[0] if non_it else CONTACT
+    add_text(doc, contact, size=9, after=4)
 
     add_heading(doc, "Professional Summary")
     add_text(doc, cv.get("summary", ""))
@@ -178,14 +181,14 @@ def render_cv(cv: dict, path: Path) -> None:
         p.paragraph_format.space_before = Pt(6)
         p.paragraph_format.space_after = Pt(1)
         p.paragraph_format.keep_with_next = True
-        if blurb:
+        if blurb and not non_it:
             add_text(doc, blurb, italic=True, after=2)
         for b in bullets:
             add_bullet(doc, b)
     add_text(doc, RELOCATION_NOTE, italic=True, after=2).paragraph_format.space_before = Pt(6)
 
     projects = cv.get("projects") or []
-    if projects:
+    if projects and not non_it:
         add_heading(doc, "Personal Projects (self-directed, not company production)")
         for proj in projects:
             p = doc.add_paragraph()
@@ -200,10 +203,10 @@ def render_cv(cv: dict, path: Path) -> None:
     add_heading(doc, "Education")
     add_text(doc, "Master of Information Technology (with Merit)  -  Eastern Institute of "
                   "Technology, Auckland, New Zealand  (2020-2021)", after=1)
-    add_text(doc, "Bachelor of Science in Information and Computer Science  -  "
+    add_text(doc, "Bachelor of Science in Computer Science, major in Information Technology  -  "
                   "University of Cebu, Philippines", after=1)
 
-    add_heading(doc, "Technical Skills")
+    add_heading(doc, "Additional Skills" if non_it else "Technical Skills")
     for group in cv.get("skills") or []:
         add_label_line(doc, group.get("label", ""), group.get("items", ""))
 
@@ -212,11 +215,13 @@ def render_cv(cv: dict, path: Path) -> None:
 
 # ---------- cover letter ----------
 
-def render_cover_letter(company: str, location: str, role: str, paragraphs: list, path: Path) -> None:
+def render_cover_letter(company: str, location: str, role: str, paragraphs: list, path: Path,
+                        application_type: str = "it") -> None:
     doc = new_doc()
     today = datetime.date.today()
     add_text(doc, NAME, bold=True, size=14, after=0)
-    add_text(doc, CONTACT, size=9.5, after=10)
+    contact = CONTACT.split(" | github.com", 1)[0] if application_type == "non_it" else CONTACT
+    add_text(doc, contact, size=9.5, after=10)
     add_text(doc, f"{today.day} {today.strftime('%B %Y')}", after=10)
     add_text(doc, "Hiring Team", bold=True, after=0)
     add_text(doc, company, after=0)

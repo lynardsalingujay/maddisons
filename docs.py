@@ -18,14 +18,14 @@ CONTACT = (
 # Fixed job headers so dates, titles and employers can never drift.
 # (key, title, company, location, dates, one-line employer blurb)
 JOBS = [
-    ("gentrack", "Software Engineer", "Gentrack Ltd",
+    ("gentrack", "Intermediate Software Engineer", "Gentrack Ltd",
      "Auckland / Christchurch, New Zealand", "March 2022 - April 2026",
      "Gentrack builds software that helps utility companies manage regulatory compliance, "
      "customer data and billing operations in NZ and Australia."),
     ("rakuten", "Senior Java Developer", "Rakuten Trade Sdn. Bhd.",
      "Kuala Lumpur, Malaysia", "January 2017 - May 2019",
-     "Rakuten Trade is an online equity trading platform in Malaysia. Backend work was mainly "
-     "Python, around an Odoo ERP core with integrations into trading and settlement operations."),
+     "Rakuten Trade is an online equity trading platform in Malaysia. Work included Python "
+     "backend customisation of Odoo ERP to support the trading business and settlement operations."),
     ("ocbc", "IT Specialist", "OCBC Bank",
      "Kuala Lumpur, Malaysia", "May 2016 - February 2017", ""),
     ("stanchart", "Support Analyst", "Standard Chartered Bank",
@@ -44,12 +44,104 @@ RELOCATION_NOTE = (
     "Institute of Technology, Auckland (2020-2021) before joining Gentrack in early 2022."
 )
 
+# Common US spellings that can slip into generated document content. Keep this list
+# conservative so software terminology and official names such as "program" stay intact.
+US_TO_NZ_SPELLING = {
+    "organization": "organisation", "organizations": "organisations",
+    "organize": "organise", "organizes": "organises", "organized": "organised",
+    "organizing": "organising", "organizer": "organiser", "organizers": "organisers",
+    "reorganize": "reorganise", "reorganized": "reorganised",
+    "reorganizing": "reorganising", "reorganization": "reorganisation",
+    "customize": "customise", "customizes": "customises", "customized": "customised",
+    "customizing": "customising", "customization": "customisation",
+    "recognize": "recognise", "recognizes": "recognises", "recognized": "recognised",
+    "recognizing": "recognising",
+    "analyze": "analyse", "analyzes": "analyses", "analyzed": "analysed",
+    "analyzing": "analysing", "analyzer": "analyser",
+    "prioritize": "prioritise", "prioritizes": "prioritises", "prioritized": "prioritised",
+    "prioritizing": "prioritising", "prioritization": "prioritisation",
+    "optimize": "optimise", "optimizes": "optimises", "optimized": "optimised",
+    "optimizing": "optimising", "optimization": "optimisation",
+    "specialize": "specialise", "specializes": "specialises", "specialized": "specialised",
+    "specializing": "specialising", "specialization": "specialisation",
+    "standardize": "standardise", "standardized": "standardised",
+    "standardizing": "standardising", "standardization": "standardisation",
+    "utilize": "utilise", "utilizes": "utilises", "utilized": "utilised",
+    "utilizing": "utilising", "utilization": "utilisation",
+    "authorize": "authorise", "authorizes": "authorises", "authorized": "authorised",
+    "authorizing": "authorising", "authorization": "authorisation",
+    "initialize": "initialise", "initializes": "initialises", "initialized": "initialised",
+    "initializing": "initialising", "initialization": "initialisation",
+    "synchronize": "synchronise", "synchronizes": "synchronises", "synchronized": "synchronised",
+    "synchronizing": "synchronising", "synchronization": "synchronisation",
+    "decentralize": "decentralise", "decentralized": "decentralised",
+    "realize": "realise", "realizes": "realises", "realized": "realised",
+    "realizing": "realising", "realization": "realisation",
+    "emphasize": "emphasise", "emphasizes": "emphasises", "emphasized": "emphasised",
+    "emphasizing": "emphasising", "categorize": "categorise", "categorized": "categorised",
+    "centralize": "centralise", "centralized": "centralised", "summarize": "summarise",
+    "summarized": "summarised", "maximize": "maximise", "maximized": "maximised",
+    "minimize": "minimise", "minimized": "minimised",
+    "color": "colour", "colors": "colours", "colored": "coloured", "colorful": "colourful",
+    "coloring": "colouring", "behavior": "behaviour", "behaviors": "behaviours",
+    "behavioral": "behavioural", "favor": "favour", "favors": "favours",
+    "favored": "favoured", "favoring": "favouring", "favorite": "favourite",
+    "favorites": "favourites", "favorable": "favourable", "honor": "honour",
+    "honors": "honours", "honored": "honoured", "honoring": "honouring",
+    "labor": "labour", "laborer": "labourer", "neighbor": "neighbour",
+    "neighbors": "neighbours", "neighborhood": "neighbourhood", "rumor": "rumour",
+    "rumors": "rumours", "flavor": "flavour", "flavors": "flavours", "odor": "odour",
+    "odors": "odours", "splendor": "splendour", "endeavor": "endeavour",
+    "center": "centre", "centers": "centres", "centered": "centred", "centering": "centring",
+    "centerpiece": "centrepiece", "theater": "theatre", "theaters": "theatres",
+    "fiber": "fibre", "fibers": "fibres", "liter": "litre", "liters": "litres",
+    "kilometer": "kilometre", "kilometers": "kilometres", "centimeter": "centimetre",
+    "centimeters": "centimetres", "millimeter": "millimetre", "millimeters": "millimetres",
+    "canceled": "cancelled", "canceling": "cancelling", "traveler": "traveller",
+    "travelers": "travellers", "traveled": "travelled", "traveling": "travelling",
+    "labeled": "labelled", "labeling": "labelling", "labeler": "labeller",
+    "modeled": "modelled", "modeling": "modelling", "modeler": "modeller",
+    "counseling": "counselling", "counselor": "counsellor", "enrollment": "enrolment",
+    "enrollments": "enrolments", "defense": "defence", "defenses": "defences",
+    "offense": "offence", "offenses": "offences", "catalog": "catalogue",
+    "catalogs": "catalogues", "dialog": "dialogue", "dialogs": "dialogues",
+    "jewelry": "jewellery", "aluminum": "aluminium", "aging": "ageing",
+    "skeptic": "sceptic", "skeptical": "sceptical", "skepticism": "scepticism",
+    "maneuver": "manoeuvre", "maneuvered": "manoeuvred", "maneuvering": "manoeuvring",
+    "airplane": "aeroplane", "airplanes": "aeroplanes", "artifact": "artefact",
+    "artifacts": "artefacts", "pediatric": "paediatric", "pediatrics": "paediatrics",
+    "fulfill": "fulfil", "fulfills": "fulfils", "fulfilled": "fulfilled",
+    "fulfilling": "fulfilling", "installment": "instalment", "installments": "instalments",
+    "enamored": "enamoured", "smolder": "smoulder", "smoldered": "smouldered",
+    "smoldering": "smouldering", "mold": "mould", "molds": "moulds",
+    "molded": "moulded", "molding": "moulding", "math": "maths",
+}
+US_TO_NZ_PATTERN = re.compile(
+    r"\b(" + "|".join(sorted(US_TO_NZ_SPELLING, key=len, reverse=True)) + r")\b",
+    re.IGNORECASE,
+)
+
+
+def _to_nz_spelling(match):
+    word = match.group(0)
+    if word.istitle():
+        prefix = match.string[:match.start()]
+        if prefix.strip() and not re.search(r"(?:^|[.!?]\s*|\n\s*|[-*]\s*)$", prefix):
+            return word  # preserve likely proper names and title-cased terms
+    replacement = US_TO_NZ_SPELLING[word.lower()]
+    if word.isupper():
+        return replacement.upper()
+    if word.istitle():
+        return replacement.capitalize()
+    return replacement
+
 
 # ---------- text helpers ----------
 
 def scrub(x):
-    """Seek rejects em/en dashes, so replace them with a plain hyphen everywhere."""
+    """Normalize generated text to NZ spelling and replace em/en dashes."""
     if isinstance(x, str):
+        x = US_TO_NZ_PATTERN.sub(_to_nz_spelling, x)
         return x.replace("\u2014", "-").replace("\u2013", "-")
     if isinstance(x, list):
         return [scrub(i) for i in x]
@@ -202,7 +294,7 @@ def render_cv(cv: dict, path: Path) -> None:
 
     add_heading(doc, "Education")
     add_text(doc, "Master of Information Technology (with Merit)  -  Eastern Institute of "
-                  "Technology, Auckland, New Zealand  (2020-2021)", after=1)
+                  "Technology, Auckland, New Zealand  (2020-2021); cybersecurity-focused thesis", after=1)
     add_text(doc, "Bachelor of Science in Computer Science, major in Information Technology  -  "
                   "University of Cebu, Philippines", after=1)
 

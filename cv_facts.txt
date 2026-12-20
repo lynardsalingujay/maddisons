@@ -1,23 +1,26 @@
 FACT BANK PER EMPLOYER. Use only these facts. Reword and reorder freely, never add claims.
 
-gentrack - Software Engineer, Gentrack Ltd (Mar 2022 - Apr 2026)
+gentrack - Intermediate Software Engineer, Gentrack Ltd (Mar 2022 - Apr 2026)
 - Auckland-based company. First ~3 years in Auckland, then remote from Christchurch with occasional office visits.
 - Gentrack builds proprietary utility billing software helping utility companies manage regulatory compliance, customer data and billing operations.
-- Customised Gentrack's proprietary utility billing platform for major NZ and Australian utility clients (Genesis Energy, Mercury), using GenBasic to implement client requirements through system configurations and platform enhancements.
+- Direct utility-system experience: customised Gentrack's proprietary utility billing platform for major NZ and Australian energy utility clients (Genesis Energy, Mercury), using GenBasic to implement client requirements through system configurations and platform enhancements. This is utility billing software experience, not water-sector experience or utility operations.
+- Significant production software experience over four years maintaining, enhancing, troubleshooting and supporting business-critical utility billing software for energy utility clients. Work included application development, API development and integration, Oracle/SQL database work, debugging, testing, BAU support and production issue investigation and resolution. This is production software experience, not manufacturing production systems experience.
 - Worked directly with clients such as Genesis Energy during requirements gathering and delivery of platform changes.
+- Used Oracle relational databases and SQL at Gentrack. Oracle and SQL are established skills used across his career.
 - Worked with Electricity Authority rules embedded in the platform specifications (NZ energy market regulatory exposure).
 - Contributed to Agile delivery: sprint planning, reviews, retrospectives, discovery through deployment and post-release support.
-- Production support as BAU: investigated incidents, traced root causes, coordinated fixes, worked within existing Jenkins/Git pipelines (did NOT build or own the pipelines).
+- Production support as BAU: used Jira to track and manage incidents, investigated them, traced root causes and coordinated fixes; worked within existing Jenkins/Git pipelines (did NOT build or own the pipelines).
 - Documented system behaviours, business process flows and integration specs for technical and non-technical teams.
 - The platform handled high-volume transaction processing: customer information, payments, events and APIs. He implemented requirements and maintained work on it (not the architect of the processing design). Do not claim device or smart meter integration, and do not invent volumes or numbers.
-- Designed and built some RESTful APIs himself and maintained others, and tested them with Postman. One of the APIs he designed and built dealt with event data for utility customers. Do not say he owned or architected the whole API platform, and do not invent API names, endpoints, volumes or numbers. Platform hosted on AWS; familiar with EC2, S3 and basic AWS features (basic level).
-- Jira and Confluence daily. Amazon Q to speed up development and understanding of NZ utility regulatory requirements.
+- Designed and built some RESTful APIs himself and maintained others, and tested them with Postman. One of the APIs he designed and built dealt with event data for utility customers. Do not say he owned or architected the whole API platform, and do not invent API names, endpoints, volumes or numbers. The platform was hosted on AWS, which he used extensively at Gentrack. Confirmed AWS services include EC2 and S3; do not invent other services, architecture or specialist responsibilities.
+- Performed a few minor Terraform configuration and maintenance tasks by editing existing .tf files, including updating IP addresses in network IP-whitelisting configurations. This is basic, practical Infrastructure as Code exposure, not infrastructure design, creating Terraform configuration from scratch, module development or managing infrastructure deployments. Gained practical exposure to AWS environments through Gentrack; do not infer AWS architecture or services beyond those separately listed.
+- Jira and Confluence daily. Used Jira for production incident tracking and management. Amazon Q to speed up development and understanding of NZ utility regulatory requirements.
 - Informal senior duties: mentored a colleague, occasionally led the small team when the senior/lead was away.
 - Never say: Java, SaaS, UK clients, GitHub Copilot, CI/CD pipeline ownership, Salesforce configuration.
 
 rakuten - Senior Java Developer (title), Rakuten Trade Sdn. Bhd., Kuala Lumpur (Jan 2017 - May 2019)
 - Online equity trading platform. Python was the main day-to-day language.
-- Backend work that touched and extended the Odoo ERP: configuration, customisation, scripting and backend tasks in Python. Never say "Odoo module development" or Odoo expertise.
+- Customised and configured the Odoo ERP platform with Python scripting and backend work to meet the requirements of Rakuten Trade's online equity trading business. This is hands-on Odoo ERP experience; never say "Odoo module development" or claim broad Odoo/ERP expertise.
 - Java exposure was very limited: read and worked within the existing Java codebase, little hands-on Java coding.
 - SOAP/REST web service integrations through Python backend work. Settlement processing (MYR only).
 - PostgreSQL and Oracle databases.
@@ -31,12 +34,13 @@ ocbc - IT Specialist, OCBC Bank, Kuala Lumpur (May 2016 - Feb 2017)
 - Root cause analysis with internal teams and vendors to restore service and prevent recurrence.
 
 stanchart - Support Analyst, Standard Chartered Bank, Kuala Lumpur (Nov 2014 - Mar 2016)
-- BAU support for the Oracle CRM platform in a high-volume banking environment: incidents, monitoring stability, escalations, root cause analysis, 24/7 on-call roster.
+- Worked in a fast-paced, high-volume banking office environment. Provided BAU support for the Oracle CRM platform, along with helpdesk and desktop support. Was responsible for the overall computer system, including Active Directory; do not invent specific AD tasks or imply broader infrastructure engineering.
+- Handled incidents, monitored system stability, escalations, root cause analysis and a 24/7 on-call roster.
 - Maintained process documentation and change impact records feeding operational risk and audit reviews.
-- Assessed system changes before implementation with vendors and internal teams. Application-level, not infrastructure support.
+- Assessed system changes before implementation with vendors and internal teams.
 
 ibm - IT Specialist, IBM Philippines Inc., Cebu City (May 2011 - Sep 2014)
-- Front-end development team on IBM Product Configurator (IPC), an internal enterprise application, using Java, JSF, Dojo and JavaScript. The Philippines team owned the UI layer; a separate India-based team owned the business logic. No EJB claims.
+- Worked as part of the front-end development team in an Agile environment on IBM Product Configurator (IPC), an internal enterprise application, using Java, JSF, Dojo and JavaScript. The Philippines team owned the UI layer; a separate India-based team owned the business logic. Do not infer specific Agile ceremonies or methods at IBM. No EJB claims.
 - Captured UI interaction data (clicks, timestamps, durations) for IPC's analytics feature. Deployed as an .ear on WebSphere Application Server.
 - Built internal monitoring and reporting tools for operations visibility. System improvements and usability fixes in production, self-directing investigation and solution.
 
@@ -44,26 +48,48 @@ accenture - Software Engineer, Accenture Inc., Cebu City (Jan 2011 - May 2011)
 - Data migration project using Talend ETL, transforming and loading data between systems.
 
 ncr - Development Software Engineer, NCR Inc., Cebu City (May 2007 - Dec 2010)
-- Modernised legacy point-of-sale systems into Java-based applications: design, development, testing. MS SQL Server. SOAP/REST web services.
+- Developed and maintained Java programs for point-of-sale (POS) systems, modernising legacy systems into Java-based applications: design, development and testing. MS SQL Server. SOAP/REST web services.
 - Customers were European (EMEA) retail businesses, with Aldi as a client.
 - Performance improvements came mainly from configuration and parameter changes (tuning how the system ran), not from redesigning the architecture. Do not invent figures or say the system was cloud-based. This work was 2007-2010, so it is domain background (point-of-sale, retail transactions), not recent experience.
 
+ADDITIONAL EXPERIENCE (dates and city name not supplied)
+- Computer Programmer for a city government in the Philippines; this was his first job in the Philippines. This establishes direct local government work experience. Do not infer dates, city, systems, tools or duties beyond the job title and government setting.
+
 EDUCATION
-- Master of Information Technology (with Merit), Eastern Institute of Technology, Auckland (2020-2021), cybersecurity thesis.
+- Master of Information Technology (with Merit), Eastern Institute of Technology, Auckland (2020-2021), with a cybersecurity-focused thesis. This supports academic knowledge of cybersecurity fundamentals, not professional cybersecurity work experience or hands-on security operations.
 - Bachelor of Science in Computer Science, major in Information Technology, University of Cebu.
 
-GENUINE SKILLS
-- Languages: Java (strong foundation, last production use 2019), Python, SQL.
-- Databases: PostgreSQL, Oracle, MS SQL Server.
-- Cloud and DevOps: AWS (basic: EC2, S3), Docker, Vagrant, Ansible, Jenkins, Git (BAU within existing pipelines), Jira, Confluence.
-- Platforms: Odoo (backend extension work), Oracle CRM.
-- APIs and testing: RESTful APIs (designed and built some, maintained others), Postman, SOAP.
-- BI: Power BI and Tableau from Master of IT coursework only, not production.
-- Personal-project level only: React, TypeScript, Vite, Next.js, Tailwind CSS, shadcn/ui, Supabase, VAPI, Stripe, Swift, MCP servers, n8n, LLM APIs, Claude, GitHub Copilot.
-- Currently learning (NOT experience): Java Spring and Angular. Only list as "currently learning" if the job asks for them.
-- Gaps, never list as skills: C#/.NET, Kubernetes, Terraform, PL/SQL stored procedures, Spring Boot (professional), GraphQL, Node.js (professional), Django/FastAPI, Azure, GCP, Microsoft 365 admin/Intune/Entra ID, ServiceNow.
+GENUINE SKILLS AND EXPERIENCE LEVELS
+Professional experience
+- Operating systems: extensive professional experience working in Linux environments throughout his career. Do not infer specific Linux distributions, administration tasks or employer-specific use unless the role evidence supports them.
+- Programming and scripting: Java, Python, JavaScript, SQL, PowerShell. Java is a strong foundation with limited hands-on use at Rakuten Trade and no Java development at Gentrack. JavaScript is commercial experience from IBM. Do not imply commercial TypeScript or Node.js experience.
+- Frontend and enterprise applications: JavaScript, JSF, Dojo, enterprise application development, Odoo ERP customisation using Python backend scripting.
+- Backend, APIs and integration: Python backend development, SOAP and REST APIs, application development and integration. He designed and built some RESTful APIs at Gentrack and maintained others.
+- Relational databases: Oracle, PostgreSQL, MS SQL Server, SQL.
+- Cloud, containerisation and delivery tools: extensive professional AWS use at Gentrack (confirmed services include EC2 and S3), regular professional Docker use (including creating Dockerfiles and helping establish the Docker/Vagrant development environment at Rakuten), basic Terraform configuration maintenance at Gentrack, Ansible, Jenkins, Git, GitHub, Bitbucket and GitLab. Do not infer AWS services, architecture or specialist administration beyond confirmed facts. At Gentrack, Git and Jenkins were used within existing BAU pipelines; he did not build or own those pipelines. Gentrack used Jenkins, not GitHub Actions; he has no GitHub Actions experience. No hands-on Azure DevOps experience; never list it as a skill or competency. Terraform experience does not include module development, infrastructure design or managing deployments.
+- Professional systems and support: production software support, debugging, testing and issue resolution; Odoo ERP customisation; PowerShell and terminal-based automation; Jira and Confluence; Postman. PowerShell proficiency is high. Do not infer specific automation projects or employer use.
+- Other evidenced professional tools: Vagrant, Oracle CRM. Microsoft Office applications are used proficiently but are end-user tools, not Microsoft 365 administration.
 
-PERSONAL PROJECTS (self-directed, NOT company production). Only include when the job explicitly wants frontend, full-stack, modern web or AI/LLM work.
+Self-directed projects only (not commercial experience)
+- Modern web: TypeScript, React, Next.js, Vite, Tailwind CSS, Supabase.
+- AI, retrieval and integrations: LLM APIs, n8n, retrieval-augmented generation (RAG), embeddings, pgvector, MCP server integration, Telegram, Supabase.
+- Automation and integrations: n8n, LLM APIs, VAPI, Stripe.
+- Native app development: Swift.
+- Keep these skills separate from professional experience in CV skills, summary and project descriptions. Never claim commercial AI/LLM system development, RAG pipeline development or MCP integration, or production React, TypeScript or Node.js experience. Gentrack included use of Amazon Q as a development aid, not AI system engineering. If an ad specifically requires commercial AI system development, identify that as a commercial-experience gap while presenting relevant projects as self-directed evidence.
+
+Academic knowledge only
+- Foundational knowledge of IP networking, routing, DHCP and DNS from university Cisco coursework; not professional network administration.
+- Cybersecurity fundamentals from the cybersecurity-focused Master's thesis; not professional cybersecurity work or hands-on security operations.
+- Power BI and Tableau were used in Master of IT coursework, not production.
+
+Other established background
+- IT support: helpdesk and desktop support, computer system responsibility including Active Directory, production incident response and monitoring, escalations, root cause analysis, application and integration issue resolution, batch data correction, on-call support. Do not invent specific AD actions or imply broader infrastructure engineering.
+- Industry and public-sector exposure: direct utility billing systems experience at Gentrack and local government experience as a Computer Programmer in the Philippines. Do not infer utility operations or unspecified city government duties.
+- More than 3 years of cumulative full-stack-relevant professional experience across roles, spanning backend development, APIs, relational databases, frontend technologies and application integration. Present this cumulative experience positively without implying one continuous full-stack position. Personal full-stack projects are self-directed and are not commercial experience.
+- Gaps, never list as skills: C#/.NET, Kubernetes, PL/SQL stored procedures, Spring Boot (professional), GraphQL, Node.js (professional), Django/FastAPI, Azure, GCP, Microsoft 365 admin/Intune/Entra ID, ServiceNow. No confirmed direct manufacturing-environment experience.
+
+PERSONAL PROJECTS (self-directed, NOT company production). Select relevant projects when the job explicitly wants frontend, full-stack, modern web or AI/LLM work; tailor the selection and order to the ad.
 - SkyGuyver (skyguyver.com, github.com/lynardsalingujay), 2024 - present: voice AI assistant platform. React, TypeScript, Vite, Tailwind CSS, shadcn/ui, Supabase (PostgreSQL, Edge Functions, Auth, Storage), VAPI, Stripe. MCP server integration, n8n workflow automation. Captures call data (duration, outcome, details) to Supabase after each voice AI call and handles different call-end scenarios. Account-based login with individual client dashboards. Reliability fix: moved calendar booking from parsing free text to structured tool access through an n8n MCP server; improved in testing, not fully solved.
+- Chat Journal Assistant: a Telegram assistant that answers questions about personal Obsidian journal entries using a RAG pipeline with embeddings and pgvector search, orchestrated through n8n workflows. Project technologies: Python, Supabase, pgvector, Telegram, n8n and LLM/AI.
 - Portfolio site (lynardsalingujay.com): TypeScript, React, Next.js, deployed on Vercel with a custom domain.
-- Shellingford: native iOS app in Swift for a spoken daily journal, with n8n doing grammar cleanup.
+- Shellingford: native iPhone app in Swift for recording a daily voice journal in English. Recordings are consolidated by day and sent to an n8n workflow hosted on Fly.io, which transcribes them, cleans up grammar, tags each entry and files a Markdown note into an Obsidian vault via a home server. Project technologies: Swift, iOS, n8n, AI/LLM and Python.
